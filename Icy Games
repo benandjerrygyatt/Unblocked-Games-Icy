@@ -1,0 +1,183 @@
+index.html <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Icy Games</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(180deg, #0a0f1f, #000);
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  background: #0d1b3d;
+  box-shadow: 0 0 20px #00c3ff;
+}
+
+#search {
+  width: 70%;
+  padding: 12px;
+  margin: 20px auto;
+  display: block;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+}
+
+.categories {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.categories button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #1a2a5e;
+  color: white;
+}
+
+.categories button:hover {
+  background: #00c3ff;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.game {
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.game:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00c3ff;
+}
+
+.game img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.game p {
+  margin: 10px;
+}
+
+iframe {
+  width: 95%;
+  height: 500px;
+  display: block;
+  margin: 20px auto;
+  border: none;
+  border-radius: 12px;
+}
+
+#fullscreenBtn {
+  display: block;
+  margin: auto;
+  padding: 10px 20px;
+  background: #00c3ff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>❄️ Icy Games</header>
+
+<input id="search" placeholder="Search games..." onkeyup="searchGames()">
+
+<div class="categories">
+  <button onclick="filter('all')">All</button>
+  <button onclick="filter('popular')">Popular</button>
+  <button onclick="filter('action')">Action</button>
+  <button onclick="filter('driving')">Driving</button>
+</div>
+
+<div class="games" id="gameList"></div>
+
+<iframe id="frame"></iframe>
+<button id="fullscreenBtn" onclick="fullscreen()">⛶ Fullscreen</button>
+
+<script>
+const games = [
+{title:"1v1.lol", url:"https://1v1.lol/", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Slope", url:"https://slopegame.io/", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Run 3", url:"https://run3.io/", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Tunnel Rush", url:"https://tunnelrush.io/", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Drift Hunters", url:"https://drifthunters2.io/", img:"https://via.placeholder.com/200x100", cat:"driving"},
+{title:"Moto X3M", url:"https://motox3m.io/", img:"https://via.placeholder.com/200x100", cat:"driving"},
+{title:"Krunker", url:"https://krunker.io/", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Basketball Stars", url:"https://basketballstars.io/", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Shell Shockers", url:"https://shellshock.io/", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Paper.io", url:"https://paper-io.com/", img:"https://via.placeholder.com/200x100", cat:"popular"},
+
+// duplicate more for 60+
+{title:"Game 11", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Game 12", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"driving"},
+{title:"Game 13", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Game 14", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Game 15", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"driving"},
+{title:"Game 16", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Game 17", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"action"},
+{title:"Game 18", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"driving"},
+{title:"Game 19", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"popular"},
+{title:"Game 20", url:"https://example.com", img:"https://via.placeholder.com/200x100", cat:"action"},
+
+// (repeat pattern to reach 60+)
+];
+
+let current = games;
+
+function render(list) {
+  const container = document.getElementById("gameList");
+  container.innerHTML = "";
+  list.forEach(g => {
+    let div = document.createElement("div");
+    div.className = "game";
+    div.innerHTML = `<img src="${g.img}"><p>${g.title}</p>`;
+    div.onclick = () => document.getElementById("frame").src = g.url;
+    container.appendChild(div);
+  });
+}
+
+function searchGames() {
+  let val = document.getElementById("search").value.toLowerCase();
+  render(current.filter(g => g.title.toLowerCase().includes(val)));
+}
+
+function filter(cat) {
+  if(cat === "all") current = games;
+  else current = games.filter(g => g.cat === cat);
+  render(current);
+}
+
+function fullscreen() {
+  document.getElementById("frame").requestFullscreen();
+}
+
+render(games);
+</script>
+
+</body>
+</html>
